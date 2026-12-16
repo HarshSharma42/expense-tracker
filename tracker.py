@@ -14,9 +14,20 @@ def total_spent():
         total = total + expense["amount"]
     return total
 
+def total_by_category(category):
+    total = 0
+    for expense in expenses:
+        if expense["category"] == category:
+            total = total + expense["amount"]
+    return total
+        
+
+
 add_expense(250, "food", "lunch")
 add_expense(1200, "travel", "bus ticket")
 add_expense(80, "food", "tea and snacks")
 
 show_expenses()
 print("Total:", total_spent())
+print("Food:", total_by_category("food"))
+print("Travel:", total_by_category("travel"))
