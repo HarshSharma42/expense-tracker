@@ -1,3 +1,14 @@
+import csv
+
+FILE_NAME = "expenses.csv"
+
+def save_expenses():
+    with open(FILE_NAME, "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["amount", "category", "note"])
+        for expense in expenses:
+            writer.writerow([expense["amount"], expense["category"], expense["note"]])
+
 expenses = []
 
 def add_expense(amount, category, note):
@@ -31,3 +42,5 @@ show_expenses()
 print("Total:", total_spent())
 print("Food:", total_by_category("food"))
 print("Travel:", total_by_category("travel"))
+
+save_expenses()
