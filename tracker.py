@@ -46,5 +46,7 @@ load_expenses()
 
 show_expenses()
 print("Total:", total_spent())
+print("Food:", total_by_category("food"))
+print("Travel:", total_by_category("travel"))
 
 save_expenses()
