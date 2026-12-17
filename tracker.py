@@ -31,16 +31,20 @@ def total_by_category(category):
         if expense["category"] == category:
             total = total + expense["amount"]
     return total
-        
 
+def load_expenses():
+    try:
+        with open(FILE_NAME, "r", newline="") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                add_expense(int(row["amount"]), row["category"], row["note"])
 
-add_expense(250, "food", "lunch")
-add_expense(1200, "travel", "bus ticket")
-add_expense(80, "food", "tea and snacks")
+    except FileNotFoundError:
+        pass
+    
+load_expenses()
 
 show_expenses()
 print("Total:", total_spent())
-print("Food:", total_by_category("food"))
-print("Travel:", total_by_category("travel"))
 
 save_expenses()
