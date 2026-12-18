@@ -42,11 +42,32 @@ def load_expenses():
     except FileNotFoundError:
         pass
     
-load_expenses()
+def main():
+    load_expenses()
 
-show_expenses()
-print("Total:", total_spent())
-print("Food:", total_by_category("food"))
-print("Travel:", total_by_category("travel"))
+    while True:
+        print()
+        print("1. Add expense")
+        print("2. Show expenses")
+        print("3. Show totals")
+        print("4. Quit")
+        choice = input("Choose: ")
 
-save_expenses()
+        if choice == "1":
+            amount = int(input("Amount: "))
+            category = input("Category: ")
+            note = input("Note: ")
+            add_expense(amount, category, note)
+            save_expenses()
+            print("Added.")
+        elif choice == "2":
+            show_expenses()
+        elif choice == "3":
+            print("Total:", total_spent())
+        elif choice == "4":
+            print("Bye.")
+            break
+        else:
+            print("Please choose 1, 2, 3 or 4.")
+
+main()
