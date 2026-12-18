@@ -54,9 +54,19 @@ def main():
         choice = input("Choose: ")
 
         if choice == "1":
-            amount = int(input("Amount: "))
-            category = input("Category: ")
-            note = input("Note: ")
+            try:
+                amount = int(input("Amount: "))
+                if amount <= 0:
+                    print("Amount must be greater than zero.")
+                    continue    
+            except ValueError:
+                print("Please enter a whole number.")
+                continue
+            category = input("Category: ").strip().lower()
+            if category == "" or category.isdigit():
+                print("Category must be a word, like food or travel.")
+                continue
+            note = input("Note: ").strip()
             add_expense(amount, category, note)
             save_expenses()
             print("Added.")
